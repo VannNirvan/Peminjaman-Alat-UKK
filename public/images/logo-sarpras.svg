@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="sarprasGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#sarprasGrad)"/>
+  <rect x="2" y="2" width="44" height="44" rx="10" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  <!-- Isometric School & Inventory Cube / Book -->
+  <path d="M24 11L36 17.5V30.5L24 37L12 30.5V17.5L24 11Z" stroke="url(#accentGrad)" stroke-width="2.4" stroke-linejoin="round" fill="#FFFFFF" fill-opacity="0.08"/>
+  <path d="M12 17.5L24 24L36 17.5" stroke="url(#accentGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 24V37" stroke="url(#accentGrad)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Verification Check Badge -->
+  <circle cx="34.5" cy="13.5" r="5.5" fill="#10B981" stroke="#1E40AF" stroke-width="1.5"/>
+  <path d="M32.2 13.5L33.8 15.1L37 11.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
