@@ -4,21 +4,47 @@ declare global {
   var __ukkPgPool: Pool | undefined;
 }
 
+export function getDatabaseUrl(): string {
+  const raw =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL ||
+    process.env.POSTGRES_URL_NON_POOLING ||
+    process.env.SUPABASE_DB_URL ||
+    "";
+  return raw.trim().replace(/^["']|["']$/g, "");
+}
+
+function normalizeConnectionString(rawUrl: string, useSsl: boolean): string {
+  if (!useSsl) return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    parsed.searchParams.delete("sslmode");
+    parsed.searchParams.delete("sslrootcert");
+    parsed.searchParams.delete("sslcert");
+    parsed.searchParams.delete("sslkey");
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0);
+  return getDatabaseUrl().length > 0;
 }
 
 export function getPool(): Pool {
-  if (!isDatabaseConfigured()) {
+  const rawUrl = getDatabaseUrl();
+  if (!rawUrl) {
     throw new Error(
-      "Variabel DATABASE_URL belum diatur. Tambahkan koneksi PostgreSQL Supabase di .env.local atau Environment Variables Vercel."
+      "Variabel DATABASE_URL / POSTGRES_URL belum diatur. Tambahkan koneksi PostgreSQL Supabase di .env.local atau Environment Variables Vercel."
     );
   }
 
   if (!globalThis.__ukkPgPool) {
     const useSsl = process.env.DATABASE_SSL !== "false";
     globalThis.__ukkPgPool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: normalizeConnectionString(rawUrl, useSsl),
       ssl: useSsl ? { rejectUnauthorized: false } : false,
       max: 5,
       idleTimeoutMillis: 20_000,

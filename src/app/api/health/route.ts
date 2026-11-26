@@ -6,7 +6,11 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
-      { ok: false, database: "not_configured", message: "DATABASE_URL belum diatur" },
+      {
+        ok: false,
+        database: "not_configured",
+        message: "DATABASE_URL / POSTGRES_URL belum diatur di Environment Variables Vercel",
+      },
       { status: 503 }
     );
   }
